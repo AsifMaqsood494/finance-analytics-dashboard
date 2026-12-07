@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Real or private data must never be committed
+data/private/
+*.private.json
+*.csv
+.env
+
+# Logs and temp files
+*.log
+node_modules/

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive finance analytics dashboard for donation performance: KPIs, trends, district breakdowns, collector rankings and reconciliation. Sample data.">
+<title>Finance Analytics Dashboard — Donation Performance (Sample Data)</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- SECTION 1: HEADER -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">F</div>
+      <div>
+        <h1 id="dTitle">Finance Analytics Dashboard</h1>
+        <p id="dSubtitle">Donation Performance — Jan to Apr 2025</p>
+        <span class="badge" id="dPeriod">📅 Jan 2025 – Apr 2025</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btnExport" aria-label="Download dashboard as PNG image">⬇ Download PNG</button>
+      <button class="btn" id="btnPrint" aria-label="Print dashboard">🖨 Print</button>
+      <button class="btn" id="btnTheme" aria-label="Toggle dark mode" aria-pressed="false">🌙 Dark</button>
+    </div>
+  </header>
+
+  <!-- SECTION 2: FILTER BAR -->
+  <section class="filter-bar" role="region" aria-label="Dashboard filters">
+    <div class="filter-group">
+      <label for="fDistrict">District</label>
+      <select id="fDistrict" aria-label="Filter by district"><option value="All">All Districts</option></select>
+    </div>
+    <div class="filter-group">
+      <label for="fFrom">From Month</label>
+      <select id="fFrom" aria-label="Start month"></select>
+    </div>
+    <div class="filter-group">
+      <label for="fTo">To Month</label>
+      <select id="fTo" aria-label="End month"></select>
+    </div>
+    <div class="filter-group">
+      <label for="fMode">Donation Mode</label>
+      <select id="fMode" aria-label="Filter by donation mode">
+        <option value="All">All Modes</option>
+        <option value="Cash">Cash</option>
+        <option value="Bank">Bank</option>
+      </select>
+    </div>
+    <button class="btn btn-reset" id="btnReset">↺ Reset Filters</button>
+  </section>
+
+  <div class="estimate-note" id="estimateNote" role="status">⚠ Filters are active — dependent values are estimated proportionally from overall aggregates.</div>
+
+  <!-- SECTION 3: KPI CARDS -->
+  <section class="kpi-grid" id="kpiGrid" aria-label="Key performance indicators">
+    <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Total Donations</span><span class="kpi-icon" style="background:rgba(31,78,120,.12);color:#1F4E78">💰</span></div><div class="kpi-value" id="kpi1">—</div><div class="kpi-sub" id="kpi1s"></div></article>
+    <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Total Receipts</span><span class="kpi-icon" style="background:rgba(59,130,246,.12);color:#3b82f6">🧾</span></div><div class="kpi-value" id="kpi2">—</div><div class="kpi-sub" id="kpi2s"></div></article>
+    <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Unique Donors</span><span class="kpi-icon" style="background:rgba(16,185,129,.12);color:#10b981">🤲</span></div><div class="kpi-value" id="kpi3">—</div><div class="kpi-sub">Registered donors</div></article>
+    <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Unique Collectors</span><span class="kpi-icon" style="background:rgba(139,92,246,.12);color:#8b5cf6">👤</span></div><div class="kpi-value" id="kpi4">—</div><div class="kpi-sub">Active collectors</div></article>
+    <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Avg Donation</span><span class="kpi-icon" style="background:rgba(236,72,153,.12);color:#ec4899">📊</span></div><div class="kpi-value" id="kpi5">—</div><div class="kpi-sub">Per receipt</div></article>
+    <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Cash Amount</span><span class="kpi-icon" style="background:rgba(16,185,129,.12);color:#10b981">💵</span></div><div class="kpi-value" id="kpi6">—</div><div class="kpi-sub" id="kpi6s"></div></article>
+    <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Bank Amount</span><span class="kpi-icon" style="background:rgba(59,130,246,.12);color:#3b82f6">🏦</span></div><div class="kpi-value" id="kpi7">—</div><div class="kpi-sub" id="kpi7s"></div></article>
+    <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Matched vs Unmatched</span><span class="kpi-icon" style="background:rgba(245,158,11,.12);color:#f59e0b">🔗</span></div><div class="kpi-value" id="kpi8" style="font-size:26px">—</div><div class="kpi-sub" id="kpi8s"></div></article>
+  </section>
+
+  <!-- SECTION 4: CHARTS GRID -->
+  <main>
+    <section class="charts-grid" id="chartsGrid" aria-label="Analytics charts">
+      <article class="card"><h2>Monthly Trend</h2><p class="card-sub">Donation amount (left) vs receipt count (right)</p><div class="chart-box"><canvas id="chart1" role="img" aria-label="Line chart of monthly donation trend"></canvas></div></article>
+      <article class="card"><h2>District-wise Donations</h2><p class="card-sub">Sorted descending</p><div class="chart-box"><canvas id="chart2" role="img" aria-label="Bar chart of donations by district"></canvas></div></article>
+      <article class="card"><h2>Cash vs Bank</h2><p class="card-sub">Donation mode split</p><div class="chart-box tall"><canvas id="chart3" role="img" aria-label="Doughnut chart of cash versus bank donations"></canvas></div></article>
+      <article class="card"><h2>Donation Type Breakdown</h2><p class="card-sub">Amount and share by donation type</p><div class="chart-box"><canvas id="chart4" role="img" aria-label="Horizontal bar chart of donation types"></canvas></div></article>
+      <article class="card full"><h2>Top 10 Towns</h2><p class="card-sub">Scroll / pinch to zoom, drag to pan</p><div class="chart-box tall"><canvas id="chart5" role="img" aria-label="Bar chart of top ten towns by donations"></canvas></div></article>
+      <article class="card"><h2>Majlis-wise Donations</h2><p class="card-sub">Top 6 majlis, share of total</p><div class="chart-box tall"><canvas id="chart6" role="img" aria-label="Pie chart of donations by majlis"></canvas></div></article>
+    </section>
+
+    <div class="empty-state" id="emptyState" role="alert">
+      <div class="icon" aria-hidden="true">📭</div>
+      <h2>No data available for current filters</h2>
+      <p>Try widening the month range or resetting the filters.</p>
+    </div>
+
+    <!-- SECTION 5: DATA TABLES -->
+    <section class="tables-grid" id="tablesGrid" aria-label="Data tables">
+      <article class="card">
+        <h2>Top 10 Collectors</h2><p class="card-sub">Click a column header to sort</p>
+        <div class="table-wrap"><table id="tblCollectors">
+          <caption class="no-print" style="position:absolute;left:-9999px">Top ten collectors by amount collected</caption>
+          <thead><tr>
+            <th data-key="rank" data-type="num">Rank <span class="arrow"></span></th>
+            <th data-key="name" data-type="str">Name <span class="arrow"></span></th>
+            <th data-key="receipts" data-type="num">Receipts <span class="arrow"></span></th>
+            <th data-key="amount" data-type="num">Amount <span class="arrow"></span></th>
+          </tr></thead>
+          <tbody id="tbodyCollectors"></tbody>
+        </table></div>
+      </article>
+      <article class="card">
+        <h2>Top Unmatched Collectors <span class="warning-pill">Action Needed</span></h2>
+        <p class="card-sub">Collected amounts pending reconciliation with HR records</p>
+        <div class="table-wrap"><table id="tblUnmatched">
+          <caption class="no-print" style="position:absolute;left:-9999px">Top unmatched collectors</caption>
+          <thead><tr>
+            <th data-key="login_id" data-type="str">Login ID <span class="arrow"></span></th>
+            <th data-key="receipts" data-type="num">Receipts <span class="arrow"></span></th>
+            <th data-key="amount" data-type="num">Amount <span class="arrow"></span></th>
+          </tr></thead>
+          <tbody id="tbodyUnmatched"></tbody>
+        </table></div>
+      </article>
+    </section>
+  </main>
+
+  <!-- SECTION 6: FOOTER -->
+  <footer>
+    <span id="footerUpdated">Last updated: —</span><span class="sep">•</span>
+    <span>Data source: Finance System / HR Integration</span><span class="sep">•</span>
+    <span>Version 1.0.0</span><span class="sep">•</span>
+    <span class="no-print">Printed: <span id="printDate"></span></span>
+  </footer>
+</div>
+
+<script src="assets/js/vendor/chart.umd.js"></script>
+<script src="assets/js/vendor/chartjs-plugin-datalabels.js"></script>
+<script src="assets/js/vendor/chartjs-plugin-zoom.js"></script>
+<script src="assets/js/vendor/html2canvas.min.js"></script>
+<script src="data/dashboard-data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
