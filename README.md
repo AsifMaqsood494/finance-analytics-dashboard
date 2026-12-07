@@ -109,5 +109,5 @@ Released under the MIT License. See [LICENSE](LICENSE). The libraries in `assets
 I'm Asif Maqsood, a Research Assistant at FAST Lahore (National University of Computer & Emerging Sciences). I work with Python, image processing and computer vision, and I'm now moving towards data analyst and business intelligen.
 
 GitHub: [AsifMaqsood494](https://github.com/AsifMaqsood494)
-LinkedIn: [Muhammad Asif Maqsood](www.linkedin.com/in/muhammad-asif-maqsood)       
+LinkedIn: [Muhammad Asif Maqsood](https://www.linkedin.com/in/muhammad-asif-maqsood)      
        
